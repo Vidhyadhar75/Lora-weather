@@ -1,0 +1,381 @@
+/* ==========================================================================
+   1. CYBERPUNK RESET & SYSTEM PROTOCOL VARIABLES
+   ========================================================================== */
+:root {
+  --bg-app: #030712;         /* Deep space void black */
+  --bg-card: rgba(17, 24, 39, 0.6); /* Translucent cyber glass */
+  --border: #1f2937;         /* Baseline technical separation structural rule */
+  --border-glow: #374151;    /* Interactive focus structure rule */
+  --text-main: #f3f4f6;      /* High-visibility crisp bone white */
+  --text-muted: #6b7280;     /* De-prioritized data stream frequency gray */
+  
+  /* Neon Laser Emission Accelerators */
+  --accent-warm: #ff2a6d;     /* Cyber Neon Pink/Red */
+  --accent-cool: #05d9e8;     /* Laser Hologram Cyan */
+  --accent-neutral: #01012b;  /* Deep tech baseline matrix blue */
+  --accent-wind: #00fe9c;     /* Synthetic Matrix Emerald Green */
+  --accent-rain: #9d4edd;     /* Ionized Plasma Purple */
+  
+  /* Telemetry Engine States */
+  --status-conn: #00fe9c;
+  --status-disc: #ff2a6d;
+  --status-err: #ffc857;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: 'SF Mono', 'Courier New', Menlo, Monaco, Consolas, monospace; /* Hard technical data typography layout */
+  -webkit-font-smoothing: antialiased;
+  background-image: 
+    linear-gradient(rgba(5, 217, 232, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(5, 217, 232, 0.02) 1px, transparent 1px);
+  background-size: 30px 30px; /* Futuristic background layout matrix grid */
+}
+
+/* ==========================================================================
+   2. MATRIX AUTO-ALIGN VIEWPORT WRAPPERS
+   ========================================================================== */
+.weather-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px 12px;
+  position: relative;
+}
+
+/* Sci-fi top corner decorative accent lasers */
+.weather-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-warm), var(--accent-cool), var(--accent-rain));
+}
+
+.weather-shell {
+  width: 100%;
+  max-width: 1300px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .weather-page { padding: 40px; }
+  .weather-shell { gap: 32px; }
+}
+
+/* ==========================================================================
+   3. COMMAND HEADER & PACKET STATUS BEACON
+   ========================================================================== */
+.weather-header {
+  position: relative;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.weather-header .eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+  color: var(--accent-cool);
+  text-shadow: 0 0 8px rgba(5, 217, 232, 0.4);
+  margin-bottom: 8px;
+}
+
+.weather-header h1 {
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #fff 0%, #9ca3af 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.weather-header .subtitle {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-top: 6px;
+  letter-spacing: -0.01em;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Sci-Fi Interface Status Capsule */
+.status-pill {
+  padding: 6px 14px;
+  border-radius: 4px; /* Angular sharp edges fit sci-fi aesthetics better than round edges */
+  font-weight: 800;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  background: rgba(17, 24, 39, 0.9);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-pill.connected { color: var(--status-conn); border-color: rgba(0, 254, 156, 0.3); box-shadow: 0 0 10px rgba(0, 254, 156, 0.1); }
+.status-pill.connected::before { background: var(--status-conn); animation: cyberPulse 1.5s infinite ease-in-out; }
+
+.status-pill.connecting { color: var(--status-err); border-color: rgba(255, 200, 87, 0.3); }
+.status-pill.connecting::before { background: var(--status-err); animation: cyberPulse 0.8s infinite ease-in-out; }
+
+.status-pill.disconnected, .status-pill.error { color: var(--status-disc); border-color: rgba(255, 42, 109, 0.3); }
+.status-pill.disconnected::before, .status-pill.error::before { background: var(--status-disc); }
+
+@keyframes cyberPulse {
+  0% { transform: scale(0.8); opacity: 0.3; box-shadow: 0 0 0 0 currentColor; }
+  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 8px 2px currentColor; }
+  100% { transform: scale(0.8); opacity: 0.3; box-shadow: 0 0 0 0 currentColor; }
+}
+
+@media (min-width: 768px) {
+  .weather-header h1 { font-size: 2.2rem; }
+}
+
+/* ==========================================================================
+   4. CENTRAL CORE PROTOCOL HERO MATRIX (Translucent Dashboard Panels)
+   ========================================================================== */
+.weather-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.weather-hero article, .weather-hero aside {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px); /* Glassmorphism system shielding layer */
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 8px; /* Slightly boxier engineering cuts */
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Advanced technical crosshair target corner styling elements */
+.weather-hero article::after, .weather-hero aside::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--text-muted);
+  border-right: 2px solid var(--text-muted);
+  opacity: 0.3;
+}
+
+.weather-hero h2, .weather-hero h3 {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weather-hero h2::before, .weather-hero h3::before {
+  content: "»";
+  color: var(--accent-cool);
+}
+
+/* Primary Real-Time Numeric Arrays */
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.hero-stats div {
+  background: rgba(3, 7, 18, 0.4);
+  padding: 16px;
+  border-radius: 6px;
+  border-left: 3px solid var(--border);
+  transition: border-color 0.3s;
+}
+
+.hero-stats div:hover {
+  border-left-color: var(--accent-cool);
+}
+
+.hero-stats label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.hero-stats strong {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 12px rgba(243, 244, 246, 0.15);
+}
+
+/* Secure Telemetry Network Node Container */
+.endpoint {
+  font-family: 'SF Mono', monospace;
+  background: #02040a;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--accent-cool);
+  border: 1px solid rgba(5, 217, 232, 0.15);
+  box-shadow: inset 0 0 10px rgba(5, 217, 232, 0.05);
+  word-break: break-all;
+  margin-bottom: 12px;
+}
+
+.weather-hero aside p:last-child {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .hero-stats { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .weather-hero { grid-template-columns: 2.2fr 1fr; gap: 24px; }
+  .hero-stats strong { font-size: 2.2rem; }
+  .weather-hero article, .weather-hero aside { padding: 28px; }
+}
+
+/* ==========================================================================
+   5. MODULAR SECTOR SENSOR MATRIX ARRAY
+   ========================================================================== */
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .sensor-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
+
+@media (min-width: 1024px) {
+  .sensor-grid { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+}
+
+/* ==========================================================================
+   6. ADVANCED MOBILE PROTOCOL SYSTEM (Phone Adaptations)
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  /* 🖥️ Viewport Padding Compression */
+  .weather-page {
+    padding: 12px 8px; /* Tighter margins to maximize readable space */
+    background-size: 20px 20px; /* Scales down the grid lines pattern for small screens */
+  }
+
+  .weather-shell {
+    gap: 16px; /* Closes giant gaps between panels */
+  }
+
+  /* 📑 Main Screen Header Typography Adjustments */
+  .weather-header h1 {
+    font-size: 1.4rem; /* Downsized slightly so titles don't awkwardly wrap word by word */
+    letter-spacing: -0.01em;
+  }
+  
+  .weather-header .subtitle {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .meta-row {
+    gap: 8px; /* Packs status pills tightly underneath titles */
+    margin-top: 12px;
+  }
+
+  /* ⚡ Compact Hero Section Restructuring */
+  .weather-hero {
+    grid-template-columns: 1fr; /* Strict top-to-bottom stack sequence */
+    gap: 12px;
+  }
+
+  .weather-hero article, .weather-hero aside {
+    padding: 16px; /* Sheds excess inner padding to prevent horizontal text clipping */
+  }
+
+  /* 📊 Current Conditions Matrix Re-alignment */
+  .hero-stats {
+    grid-template-columns: 1fr; /* Stacks current temp, humidity, and wind into single lines */
+    gap: 10px;
+  }
+
+  .hero-stats div {
+    display: flex;
+    justify-content: space-between; /* Pins description labels to the left and raw numbers to the right */
+    align-items: center;
+    padding: 10px 12px;
+    background: rgba(3, 7, 18, 0.6);
+    border-left: 2px solid var(--border);
+  }
+
+  .hero-stats label {
+    margin-bottom: 0; /* Align perfectly horizontally inside the miniature strip */
+    font-size: 0.65rem;
+  }
+
+  .hero-stats strong {
+    font-size: 1.3rem; /* Perfectly comfortable text thickness for handheld reading */
+  }
+
+  /* 🌐 Network Data Source Section */
+  .endpoint {
+    font-size: 0.7rem;
+    padding: 8px 10px;
+  }
+
+  /* 🎛️ Dynamic Modular Sensor Grid Matrix */
+  .sensor-grid {
+    grid-template-columns: repeat(2, 1fr); /* Guarantees a clean dual-column layout on tiny screens */
+    gap: 8px; /* Clean, compact spacing between tiles */
+  }
+}
+
+/* 📱 Hyper-compact viewports adjustment rule (Older/Smaller devices) */
+@media (max-width: 360px) {
+  .sensor-grid {
+    grid-template-columns: 1fr; /* Drops down to a neat single column on extremely narrow screens */
+  }
+}

@@ -1,0 +1,57 @@
+.sensor-card {
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 115px;
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sensor-card:hover {
+  border-color: var(--accent-cool);
+  box-shadow: 0 0 15px rgba(5, 217, 232, 0.15);
+  transform: translateY(-2px);
+}
+
+.sensor-card h4 {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+.sensor-value-group {
+  margin-top: 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.sensor-value {
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sensor-unit {
+  font-size: 0.75rem;
+  color: #4b5563;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Futuristic Neon Color Injections */
+.sensor-card.warm .sensor-value { color: var(--accent-warm); text-shadow: 0 0 10px rgba(255, 42, 109, 0.3); }
+.sensor-card.cool .sensor-value { color: var(--accent-cool); text-shadow: 0 0 10px rgba(5, 217, 232, 0.3); }
+.sensor-card.wind .sensor-value { color: var(--accent-wind); text-shadow: 0 0 10px rgba(0, 254, 156, 0.3); }
+.sensor-card.rain .sensor-value { color: var(--accent-rain); text-shadow: 0 0 10px rgba(157, 78, 221, 0.3); }
+.sensor-card.neutral .sensor-value { color: #f3f4f6; }
